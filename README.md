@@ -1,6 +1,6 @@
 # gabbro-inversion
 
-Updated 2026-10-08 13:16 MDT
+Updated 2026-10-08 13:40 MDT
 
 The inversion sibling of [gabbro](https://github.com/gabbro-ca/gabbro):
 Bayesian and deterministic inversion of the passive-seismic suite's
@@ -16,6 +16,7 @@ the first inversion it will carry, so that it is not lost:
   to 10-08): the data vector, the objective and solver, the rule that
   picks the smoothing, the posterior, the gates, every failure and its
   repair, and what carries into this package.
+- `docs/design/tdbayes-plan.md`: the plan for TDBayes.
 
 Planned contents: a deterministic tool built on that case study, and
 **TDBayes**, a trans-dimensional Bayesian inversion on BayesBay
