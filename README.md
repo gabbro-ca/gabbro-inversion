@@ -1,6 +1,6 @@
 # gabbro-inversion
 
-Updated 2026-10-08 14:04 MDT
+Updated 2026-10-08 14:21 MDT
 
 The inversion sibling of [gabbro](https://github.com/gabbro-ca/gabbro):
 Bayesian and deterministic inversion of the passive-seismic suite's
@@ -20,7 +20,7 @@ the first inversion it will carry, so that it is not lost:
 - `docs/adr/0001-tdbayes-engine.md`: TDBayes samples with BayesBay behind an engine interface; native work starts with the forward kernel.
 
 Planned contents: a deterministic tool built on that case study, and
-**TDBayes**, a trans-dimensional Bayesian inversion on BayesBay
+**TDBayes** (PyPI name `tdbayes` reserved 2026-10-08), a trans-dimensional Bayesian inversion on BayesBay
 (BSD-2-Clause, approved as an optional extra in the core's
 `docs/design/dependency-policy.md`). The dispersion forward model needs a
 provenance decision before any code lands (see the case study, Section 7).

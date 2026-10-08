@@ -1,11 +1,11 @@
 # TDBayes: plan
 
-Updated 2026-10-08 14:04 MDT
+Updated 2026-10-08 14:21 MDT
 
 Written 2026-10-08. TDBayes is the trans-dimensional Bayesian inversion of
 `gabbro-inversion` (working and intended name; no package or repository of
-that name was found on PyPI or GitHub on 2026-10-08, and the PyPI name is
-being reserved by the maintainer). Its first application is the 2023
+that name was found on PyPI or GitHub on 2026-10-08; the PyPI name `tdbayes`
+was reserved by the maintainer on 2026-10-08, a 0.0.0 placeholder). Its first application is the 2023
 Kilauea summit array, whose deterministic inversion is recorded in
 `docs/case-studies/kilauea-2023-joint-inversion.md`; this plan reads that
 document as its starting point.
@@ -143,6 +143,7 @@ H/V) per forward, 1400 to 4000 core-hours; the prototype measures it.
 
 - 2026-10-08 13:40 MDT: plan written.
 - 2026-10-08 14:04 MDT: engine decision recorded (ADR 0001 of this repository); Wendian environment built (`/projects/cwp/envs/tdbayes`, BayesBay 0.4.0, disba 0.7.0); first short prototype runs on three Kilauea cells: 0.6 ms per chain-iteration of sampler machinery, 1 ms forward for phase-only cells, 9.6 to 11.2 ms per chain-iteration with group and H/V; the hierarchical noise estimate checked against a known answer.
+- 2026-10-08 14:21 MDT: `tdbayes` reserved on PyPI (0.0.0 placeholder, uploaded by the maintainer).
 
 ## References
 
