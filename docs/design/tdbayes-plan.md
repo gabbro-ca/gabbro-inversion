@@ -1,6 +1,6 @@
 # TDBayes: plan
 
-Updated 2026-10-08 13:40 MDT
+Updated 2026-10-08 14:04 MDT
 
 Written 2026-10-08. TDBayes is the trans-dimensional Bayesian inversion of
 `gabbro-inversion` (working and intended name; no package or repository of
@@ -104,6 +104,8 @@ cell, skip-existing guards for reruns. Estimated cost before tuning: about
 2100 cells by 4 chains by $3\times10^5$ iterations at 1.5 ms (8 ms with
 H/V) per forward, 1400 to 4000 core-hours; the prototype measures it.
 
+**The engine** (decided 2026-10-08, `docs/adr/0001-tdbayes-engine.md`): TDBayes samples with BayesBay behind an engine interface; the first native work is the forward kernel; a native sampler follows when reproducibility, a 2D or 3D parametrization, checkpointing or cost requires it, validated against BayesBay.
+
 **Into gabbro**, in order:
 
 1. The prototype lives in the research repository (`REV2/c22_tdbayes/` in
@@ -140,6 +142,7 @@ H/V) per forward, 1400 to 4000 core-hours; the prototype measures it.
 ## Log
 
 - 2026-10-08 13:40 MDT: plan written.
+- 2026-10-08 14:04 MDT: engine decision recorded (ADR 0001 of this repository); Wendian environment built (`/projects/cwp/envs/tdbayes`, BayesBay 0.4.0, disba 0.7.0); first short prototype runs on three Kilauea cells: 0.6 ms per chain-iteration of sampler machinery, 1 ms forward for phase-only cells, 9.6 to 11.2 ms per chain-iteration with group and H/V; the hierarchical noise estimate checked against a known answer.
 
 ## References
 
