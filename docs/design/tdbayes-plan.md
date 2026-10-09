@@ -1,6 +1,6 @@
 # TDBayes: plan
 
-Updated 2026-10-08 14:21 MDT
+Updated 2026-10-08 20:55 MDT
 
 Written 2026-10-08. TDBayes is the trans-dimensional Bayesian inversion of
 `gabbro-inversion` (working and intended name; no package or repository of
@@ -48,7 +48,10 @@ Decisions marked **(default, pending)** are the recommendations of
   - $V_s$ per Voronoi cell, `UniformPrior` with depth-dependent bounds
     (`position`), wide enough to allow low-velocity zones (about 0.2 to
     4.5 km/s; the bounds to be set from the case study's model range plus
-    a margin, not from any external model);
+    a margin, not from any external model); decided 2026-10-08 20:55 MDT: the lower
+    bound is raised to at least 1.2 km/s below 2 km depth and 1.5 km/s
+    below 3 km (generic values), which the Kilauea prototype showed leaves
+    the posterior above 2 km unchanged;
   - one $V_p/V_s$ per cell **(default, pending)** in a separate
     `ParameterSpace` of dimension 1, `UniformPrior` 1.6 to 2.2; per-layer
     $V_p/V_s$ is a later option;
@@ -68,8 +71,11 @@ Decisions marked **(default, pending)** are the recommendations of
 - **Forward**: disba (Rayleigh phase and group, ellipticity peak within an
   octave of the measured one), as in the case study, behind a thin wrapper
   so the forward can be swapped (Section 4). `on_forward_error="reject"`.
-- **Sampler**: parallel tempering, 4 to 8 chains per cell, a few times
-  $10^5$ iterations, burn-in half, thinned saves; tuned on the prototype.
+- **Sampler**: plain chains (decided 2026-10-08 20:55 MDT: on the Kilauea prototype
+  they matched corrected parallel tempering within sampling error at lower
+  cost and with every chain's samples kept; corrected tempering stays an
+  option), 4 to 8 chains per cell, a few times $10^5$ iterations,
+  burn-in half, thinned saves; tuned on the prototype.
 
 ## 3. Outputs and checks
 
@@ -144,6 +150,8 @@ H/V) per forward, 1400 to 4000 core-hours; the prototype measures it.
 - 2026-10-08 13:40 MDT: plan written.
 - 2026-10-08 14:04 MDT: engine decision recorded (ADR 0001 of this repository); Wendian environment built (`/projects/cwp/envs/tdbayes`, BayesBay 0.4.0, disba 0.7.0); first short prototype runs on three Kilauea cells: 0.6 ms per chain-iteration of sampler machinery, 1 ms forward for phase-only cells, 9.6 to 11.2 ms per chain-iteration with group and H/V; the hierarchical noise estimate checked against a known answer.
 - 2026-10-08 14:21 MDT: `tdbayes` reserved on PyPI (0.0.0 placeholder, uploaded by the maintainer).
+- 2026-10-08 16:34 MDT: two faults found in BayesBay 0.4.0 `ParallelTempering` (a burn-in of one swap round; a swap exponent divided by the first chain's temperature); TDBayes samples with the corrected subclass `FixedTempering` (ADR 0001 addendum); the Kilauea prototype runs before the fix are superseded.
+- 2026-10-08 20:55 MDT: the maintainer's decisions after the corrected prototype: the floor lower bound and plain chains; the forward served by one call per column for all data types (identical predictions, checked); the H/V peak kept on 24 periods (fewer periods change the peak by up to 0.3 sigma at the 95th percentile at a dense cell, where the modelled peak jumps between two maxima, the likely cause of that cell's non-convergence, under test).
 
 ## References
 

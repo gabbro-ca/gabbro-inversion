@@ -8,7 +8,7 @@
 trans-dimensional survey of 2026-09-25); `docs/design/tdbayes-plan.md`;
 `docs/case-studies/kilauea-2023-joint-inversion.md`
 
-Updated 2026-10-08 14:04 MDT
+Updated 2026-10-08 16:34 MDT
 
 **Numbering.** This is the first ADR held in this repository. The core
 keeps the project's single ADR sequence (0001 to 0065 on 2026-10-08);
@@ -101,3 +101,41 @@ The facts at the time of the decision:
 - **Vendor or fork BayesBay** under `third_party/` with a manifest:
   permitted by its licence, but a pinned dependency serves for now, and a
   fork would carry its maintenance.
+
+## Addendum (2026-10-08 16:34 MDT): two faults in the BayesBay 0.4.0 tempering
+
+The statement under Context that BayesBay's results are correct with
+tempering on does not hold. Reading `samplers/_samplers.py` while tuning
+the Kilauea prototype, we found two faults in `ParallelTempering`:
+
+1. **Burn-in.** `run` passes each round
+   `min(swap_every, burnin_iterations - iteration)` to `advance_chain`,
+   which compares that count with the chain's global iteration number, so
+   samples are saved from the second round on whatever the burn-in. The
+   Kilauea prototype of 2026-10-08 kept 11976 samples, which is
+   3 x (100000 - 200) / 25: a burn-in of 200 iterations, not the 50000
+   asked for.
+2. **Swap rule.** The swap exponent is `(1/T1 - 1/T2)` times
+   `chain1._log_likelihood_ratio(chain2.current_state)`, and that ratio is
+   already divided by $T_1$ (`LogLikelihood.log_likelihood_ratio` tempers
+   it). The correct exponent is $(1/T_1 - 1/T_2)(\ell_2 - \ell_1)$; the
+   shipped one is that divided by $T_1$, so whenever the first chain drawn
+   is hot, unfavourable swaps are accepted too often and detailed balance
+   does not hold.
+
+TDBayes runs a subclass, `FixedTempering`, that passes the run's burn-in
+and uses the untempered likelihood ratio (in the Kilauea prototype,
+`REV2/c22_tdbayes/tdb_cell.py`; `--sampler pt_bb` keeps the shipped class
+for comparison). On a known answer (posterior N(0, 1), eight chains on the
+BayesBay ladder, swaps every 10 iterations, `tdb_pt_check.py`) it keeps
+the expected 12000 samples with a standard deviation of 1.002; the shipped
+class keeps 23994. In twenty dimensions, where $E|m|^2 = 20$ exactly and the
+likelihood gap between temperatures is larger, the corrected class gives
+20.23, plain chains (no tempering) 19.85, and the shipped class 22.23 in
+both halves of its samples (22.36 and 22.10): the swap rule alone inflates
+the posterior variance by about 11 per cent.
+
+The decision stands: the tool is ours, the engine sits behind an interface,
+and the interface carries the corrected sampler. The faults are to be reported
+to the BayesBay authors by the maintainer. Every Kilauea TDBayes run before
+job 2554078 used the shipped sampler and is superseded.
