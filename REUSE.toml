@@ -1,0 +1,12 @@
+version = 1
+
+# the licence and copyright of every file here, for the REUSE tool
+# (specification 3.3): the documentation is CC-BY-4.0 as README.md and
+# LICENSE-docs say. code, when it lands, carries the core's Apache-2.0
+# header (LICENSE), and LICENSES/Apache-2.0.txt comes with the first
+# such file; until then the tool reports that text unused. ownership
+# is the core's ADR 0067.
+[[annotations]]
+path = ["*.md", "docs/**"]
+SPDX-FileCopyrightText = "2026 The gabbro authors"
+SPDX-License-Identifier = "CC-BY-4.0"

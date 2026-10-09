@@ -1,6 +1,6 @@
 # gabbro-inversion
 
-Updated 2026-10-08 14:21 MDT
+Updated 2026-10-09 13:21 MDT
 
 The inversion sibling of [gabbro](https://github.com/gabbro-ca/gabbro):
 Bayesian and deterministic inversion of the passive-seismic suite's
@@ -27,5 +27,7 @@ provenance decision before any code lands (see the case study, Section 7).
 
 The clean-room policy, the dependency policy and the provenance rules are
 the core's (`CLEANROOM.md`, `docs/design/dependency-policy.md`); this
-repository adds none of its own. Documentation is CC-BY-4.0
-(`LICENSE-docs`).
+repository adds none of its own. Code is Apache-2.0 (`LICENSE`) and
+documentation CC-BY-4.0 (`LICENSE-docs`); the copyright holder is the
+gabbro authors, as in the core (its `AUTHORS` and ADR 0067), and
+`REUSE.toml` records both for every file.
