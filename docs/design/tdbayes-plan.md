@@ -1,6 +1,6 @@
 # TDBayes: plan
 
-Updated 2026-10-08 20:55 MDT
+Updated 2026-10-09 01:48 MDT
 
 Written 2026-10-08. TDBayes is the trans-dimensional Bayesian inversion of
 `gabbro-inversion` (working and intended name; no package or repository of
@@ -52,6 +52,9 @@ Decisions marked **(default, pending)** are the recommendations of
     bound is raised to at least 1.2 km/s below 2 km depth and 1.5 km/s
     below 3 km (generic values), which the Kilauea prototype showed leaves
     the posterior above 2 km unchanged;
+    BayesBay checks a `position` bound at each Voronoi nucleus only, so the
+    bounds must also be held over each layer's depth range (found
+    2026-10-09; see the log);
   - one $V_p/V_s$ per cell **(default, pending)** in a separate
     `ParameterSpace` of dimension 1, `UniformPrior` 1.6 to 2.2; per-layer
     $V_p/V_s$ is a later option;
@@ -152,6 +155,7 @@ H/V) per forward, 1400 to 4000 core-hours; the prototype measures it.
 - 2026-10-08 14:21 MDT: `tdbayes` reserved on PyPI (0.0.0 placeholder, uploaded by the maintainer).
 - 2026-10-08 16:34 MDT: two faults found in BayesBay 0.4.0 `ParallelTempering` (a burn-in of one swap round; a swap exponent divided by the first chain's temperature); TDBayes samples with the corrected subclass `FixedTempering` (ADR 0001 addendum); the Kilauea prototype runs before the fix are superseded.
 - 2026-10-08 20:55 MDT: the maintainer's decisions after the corrected prototype: the floor lower bound and plain chains; the forward served by one call per column for all data types (identical predictions, checked); the H/V peak kept on 24 periods (fewer periods change the peak by up to 0.3 sigma at the 95th percentile at a dense cell, where the modelled peak jumps between two maxima, the likely cause of that cell's non-convergence, under test).
+- 2026-10-09 01:48 MDT: the non-convergence of the Kilauea prototype has one cause: BayesBay 0.4.0 checks a position-dependent `UniformPrior` bound at each Voronoi nucleus only, so a layer whose nucleus lies deep carries a deep-bound $V_s$ up to the surface and a shallow slow layer reaches below the floor depths. Every unconverged plain-chain run checked had one or two chains trapped in a 'fast pocket' outside the bounds ($V_s$ 2.1 to 4.2 km/s at 120 m against an upper bound of 2.7), at the dense H/V cell and at 9 section cells, while tempering puts about 1 per cent of the posterior there; the H/V peak and the group data change the trap rate, not the mechanism. The prototype's `--column_bounds` holds each layer within the bounds over its depth range and rejects a proposal outside them; TDBayes should do the same, since the engine interface (ADR 0001) cannot rely on BayesBay's position bounds. Tests are running; the case study's `REV2/LOG.md` holds the numbers.
 
 ## References
 
