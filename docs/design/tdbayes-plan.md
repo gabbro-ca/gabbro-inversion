@@ -1,6 +1,6 @@
 # TDBayes: plan
 
-Updated 2026-10-09 01:48 MDT
+Updated 2026-10-14 06:57 MDT
 
 Written 2026-10-08. TDBayes is the trans-dimensional Bayesian inversion of
 `gabbro-inversion` (working and intended name; no package or repository of
@@ -148,6 +148,119 @@ H/V) per forward, 1400 to 4000 core-hours; the prototype measures it.
    two body-wave models (comparisons only).
 5. The gabbro route of Section 4.
 
+## 6. Love waves from the horizontal components (proposed)
+
+Written 2026-10-14. Nothing in this section is decided; each item is a
+proposal for the maintainer. The Kilauea data vector holds Rayleigh and
+H/V rows only, so the shear velocity it constrains is $V_{SV}$. Love
+waves from the horizontal components add a second polarization, and with
+it radial anisotropy, which bears directly on magma mapping.
+
+### 6.1 Measurement
+
+- **Band and stations.** O'Connell and Girard (2026) find strong
+  volcanic-tremor noise on the horizontals at 1 to 5 Hz and select 1099
+  nodes as usable for interferometry below 1.2 Hz. Love measurements
+  start from that subset and band. Whether the transverse correlations
+  hold up at the low end of the band, where the depth question of
+  Section 1 lies, is the first thing to measure.
+- **Correlations.** The horizontal correlation tensor is rotated to
+  transverse-transverse (TT) per pair (Lin, Moschetti and Ritzwoller,
+  2008), and the TT gathers go through the same eikonal, tomography and
+  f-k steps as the Rayleigh data. At Valhall (Tomar et al., 2017), a dense
+  array of 2320 sensors, Love waves were weaker than Scholte waves; the
+  correlations of groups of four nearby sensors were stacked before
+  tomography, and Love overtones were picked from f-k panels.
+- **Rayleigh leakage, two routes.** Rayleigh energy appears on the
+  transverse component, and above about 0.1 Hz the two phase velocities
+  can merge in a dispersion panel (Xu et al., 2016). Node misorientation
+  leaks Rayleigh into TT as well; O'Connell and Girard (2026) do not
+  assess orientation. Orientations can be estimated from the correlations
+  themselves, by matching the radial-vertical correlation to the
+  phase-shifted vertical-vertical correlation (Zha, Webb and Menke, 2013;
+  9.6° rms against teleseismic estimates on ocean-bottom instruments).
+  The f-k mode separation of the Rayleigh data is applied to the TT
+  gathers, so that the `mode` column is a measurement and not an
+  assumption.
+
+### 6.2 Data vector
+
+- Two new `type` values, `love_phase` and `love_group`, with `mode` as for
+  Rayleigh. Each is its own BayesBay `Target` with its own error scale, as
+  in Section 2. BayesBay's Rayleigh and Love tutorial sets up the two
+  targets this way with disba (isotropic, one noise parameter per target).
+- The reader's counts per type and per cell (case study, Section 5) are
+  extended to the Love rows.
+
+### 6.3 Parametrization
+
+- **Radial anisotropy** $\xi = (V_{SH}/V_{SV})^2$ as a second field
+  beside $V_s$ (the Voigt average). Gao and Lekić (2018) recommend a
+  parametrization of $\xi$ independent of the $V_s$ partition (in BayesBay,
+  its own `Voronoi1D` parameter space), and show that $V_p$ and density
+  trade off with $\xi$; scaling $V_p$ and density reduces the trade-off,
+  but a wrong fixed $V_p/V_s$ biases $\xi$. Their synthetic tests use a
+  uniform prior on $\xi$ of 0.81 to 1.21.
+- **The conflict with a free $V_p/V_s$.** Rayleigh waves depend on $V_p$
+  and Love waves do not, so a Love-Rayleigh misfit can be absorbed by
+  either $\xi$ or $V_p/V_s$. Since $V_p/V_s$ is not resolved below sea
+  level (case study, Section 4, weight gate), freeing $\xi$ likely means
+  fixing or scaling $V_p/V_s$ there. **(decision pending)** The joint
+  posterior of $\xi$ and $V_p/V_s$ is reported either way, so the
+  trade-off is shown rather than assumed away.
+- **Why it matters for the outputs.** At Piton de la Fournaise, a
+  basaltic shield, Love and Rayleigh data from noise give positive radial
+  anisotropy above sea level (stacked lava flows) and negative anisotropy
+  below (dikes) (Mordret et al., 2015). Under Yellowstone and Long Valley,
+  $V_{SH}$ exceeds $V_{SV}$ by about 8 to 12 per cent, interpreted as sill
+  complexes, and ignoring the anisotropy shifts $V_s$ by up to 0.15 km/s
+  and the melt estimate with it (Jiang et al., 2018). A probability of
+  $V_s$ below a threshold (Section 3) computed from Rayleigh data alone is
+  therefore a statement about $V_{SV}$; with Love data it is stated for
+  the Voigt average, with $\xi$ beside it.
+
+### 6.4 Forward
+
+- disba computes Love phase and group velocity, eigenfunctions and
+  sensitivity kernels (`wave="love"`), for isotropic layers (thickness,
+  $V_p$, $V_s$, density). The common shortcut, used by Tomar et al. (2017),
+  passes $V_{SH}$ to the Love computation and $V_{SV}$ to the Rayleigh one.
+- Strictly, Love waves in a vertically transverse isotropic medium depend
+  on both moduli,
+  $\frac{d}{dz}\left(L\,\frac{dl}{dz}\right) = (k^2 N - \rho\omega^2)\,l$,
+  with $N = \rho V_{SH}^2$ and $L = \rho V_{SV}^2$; the shortcut drops the
+  dependence on $L$.
+- **The clean-room route** (Section 4, item 3; ADR 0001, decision 3). A
+  Love kernel is the simpler half of the native forward: SH motion only,
+  2 by 2 layer matrices, no delta matrix, and it can carry $L$ and $N$
+  from the start. Group velocity and analytic partial derivatives follow
+  from energy integrals of the eigenfunction, which would also replace the
+  finite-difference Jacobian for Love rows in the deterministic tool. The
+  Love-wave attenuation of Liu, Zhou and Yue (2026, their equation 1) is
+  the same integrand weighted by $Q_\beta^{-1}$, so Love $Q$ is one more
+  integral if it is ever wanted. The kernel is tested against disba
+  (`wave="love"`) as a black box.
+
+### 6.5 Lower priority: H/V
+
+The horizontals already carry Love energy into the H/V spectra, and the
+H/V forward (case study, Section 3.3) models only the Rayleigh ellipticity
+peak. A diffuse-field forward (Sánchez-Sesma et al., 2011) includes
+Rayleigh, Love and body waves. TDBayes uses only the peak frequency, so
+this is deferred.
+
+### 6.6 Order of work
+
+1. TT correlations on the 1099-node subset; orientation check; f-k panels
+   of the TT gathers against the Rayleigh panels.
+2. Love phase and group maps through the eikonal and tomography steps;
+   agreement rule as for Rayleigh.
+3. The prototype cells of Section 5 rerun with Love rows, isotropic first:
+   a Love-Rayleigh misfit that the isotropic model cannot fit is the
+   evidence for $\xi$, as in Jiang et al. (2018).
+4. $\xi$ added, with the $V_p/V_s$ decision of Section 6.3; prior-only
+   run, synthetic anisotropic columns, then Kilauea.
+
 ## Log
 
 - 2026-10-08 13:40 MDT: plan written.
@@ -156,6 +269,7 @@ H/V) per forward, 1400 to 4000 core-hours; the prototype measures it.
 - 2026-10-08 16:34 MDT: two faults found in BayesBay 0.4.0 `ParallelTempering` (a burn-in of one swap round; a swap exponent divided by the first chain's temperature); TDBayes samples with the corrected subclass `FixedTempering` (ADR 0001 addendum); the Kilauea prototype runs before the fix are superseded.
 - 2026-10-08 20:55 MDT: the maintainer's decisions after the corrected prototype: the floor lower bound and plain chains; the forward served by one call per column for all data types (identical predictions, checked); the H/V peak kept on 24 periods (fewer periods change the peak by up to 0.3 sigma at the 95th percentile at a dense cell, where the modelled peak jumps between two maxima, the likely cause of that cell's non-convergence, under test).
 - 2026-10-09 01:48 MDT: the non-convergence of the Kilauea prototype has one cause: BayesBay 0.4.0 checks a position-dependent `UniformPrior` bound at each Voronoi nucleus only, so a layer whose nucleus lies deep carries a deep-bound $V_s$ up to the surface and a shallow slow layer reaches below the floor depths. Every unconverged plain-chain run checked had one or two chains trapped in a 'fast pocket' outside the bounds ($V_s$ 2.1 to 4.2 km/s at 120 m against an upper bound of 2.7), at the dense H/V cell and at 9 section cells, while tempering puts about 1 per cent of the posterior there; the H/V peak and the group data change the trap rate, not the mechanism. The prototype's `--column_bounds` holds each layer within the bounds over its depth range and rejects a proposal outside them; TDBayes should do the same, since the engine interface (ADR 0001) cannot rely on BayesBay's position bounds. Tests are running; the case study's `REV2/LOG.md` holds the numbers.
+- 2026-10-14 06:57 MDT: Section 6 added: a proposal for Love waves from the horizontal components (measurement, data types, radial anisotropy and its conflict with a free $V_p/V_s$, the Love forward kernel). Nothing in it is decided.
 
 ## References
 
@@ -166,9 +280,43 @@ H/V) per forward, 1400 to 4000 core-hours; the prototype measures it.
   computations. Geophys. J. Int. 124, 869-887.
 - Dunkin, J. W. (1965). Computation of modal solutions in layered, elastic
   media at high frequencies. Bull. Seismol. Soc. Am. 55, 335-358.
+- Gao, C. and Lekić, V. (2018). Consequences of parametrization choices
+  in surface wave inversion: insights from transdimensional Bayesian
+  methods. Geophys. J. Int. 215, 1037-1063, doi:10.1093/gji/ggy310.
 - Green, P. J. (1995). Reversible jump Markov chain Monte Carlo computation
   and Bayesian model determination. Biometrika 82, 711-732.
+- Jiang, C., Schmandt, B., Farrell, J., Lin, F.-C. and Ward, K. M.
+  (2018). Seismically anisotropic magma reservoirs underlying silicic
+  calderas. Geology 46, 727-730, doi:10.1130/G45104.1.
+- Lin, F.-C., Moschetti, M. P. and Ritzwoller, M. H. (2008). Surface wave
+  tomography of the western United States from ambient seismic noise:
+  Rayleigh and Love wave phase velocity maps. Geophys. J. Int.,
+  doi:10.1111/j.1365-246X.2008.03720.x.
+- Liu, W., Zhou, Y. and Yue, H. (2026). Fault damage zones Q value
+  determination from spectra decay analysis and its application to the
+  2019 Ridgecrest aftershock sequence. Seismol. Res. Lett.,
+  doi:10.1785/0220250403.
 - Magrini, F., He, J. and Sambridge, M. BayesBay (software, BSD-2-Clause),
   and its Seismological Research Letters paper.
+- Mordret, A., Landès, M., Rivet, D. and Shapiro, N. M. (2015).
+  Three-dimensional shear velocity anisotropic model of Piton de la
+  Fournaise Volcano (La Réunion Island) from ambient seismic noise.
+  J. Geophys. Res. Solid Earth 120, 406-427, doi:10.1002/2014JB011654.
+- O'Connell, D. R. H. and Girard, A. J. (2026). 2023 Kilauea
+  horizontal-component signal/noise assessment of a large three-component
+  nodal array. Seismica 5(2), doi:10.26443/seismica.v5i2.3013.
 - Sambridge, M. (2014). A parallel tempering algorithm for probabilistic
   sampling and multimodal optimization. Geophys. J. Int. 196, 357-374.
+- Sánchez-Sesma, F. J. et al. (2011). A theory for microtremor H/V
+  spectral ratio: application for a layered medium. Geophys. J. Int. 186,
+  221-225, doi:10.1111/j.1365-246X.2011.05064.x.
+- Tomar, G., Shapiro, N. M., Mordret, A., Singh, S. C. and Montagner,
+  J.-P. (2017). Radial anisotropy in Valhall: ambient noise-based studies
+  of Scholte and Love waves. Geophys. J. Int., doi:10.1093/gji/ggw480.
+- Xu, Z., Xia, J., Luo, Y. et al. (2016). Potential misidentification of
+  Love-wave phase velocity based on three-component ambient seismic
+  noise. Pure Appl. Geophys. 173, 1115-1124,
+  doi:10.1007/s00024-015-1160-4.
+- Zha, Y., Webb, S. C. and Menke, W. (2013). Determining the orientations
+  of ocean bottom seismometers using ambient noise correlation. Geophys.
+  Res. Lett. 40, doi:10.1002/grl.50698.
