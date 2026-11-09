@@ -1,12 +1,30 @@
+# the licence and copyright of every file that carries no header of its own, for the REUSE tool.
+#
+# Written by Aaron Girard, Center for Wave Phenomena,
+# Colorado School of Mines, October 2026.
+# Updated November 2026.
+#
+# Copyright 2026 The gabbro authors
+#
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 The gabbro authors
+# Provenance: original work.
+
 version = 1
 
 # the licence and copyright of every file here, for the REUSE tool
 # (specification 3.3): the documentation is CC-BY-4.0 as README.md and
-# LICENSE-docs say. code, when it lands, carries the core's Apache-2.0
-# header (LICENSE), and LICENSES/Apache-2.0.txt comes with the first
-# such file; until then the tool reports that text unused. ownership
-# is the core's ADR 0067.
+# LICENSE-docs say. code carries the core's Apache-2.0 header
+# (LICENSE, LICENSES/Apache-2.0.txt): so far the ci workflows and the
+# Makefile, added 2026-11-09. ownership is the core's ADR 0067.
 [[annotations]]
 path = ["*.md", "docs/**"]
 SPDX-FileCopyrightText = "2026 The gabbro authors"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+# project files with no room for a header: the ignore list and the
+# core pin.
+[[annotations]]
+path = [".gitignore", "meta/CORE_PIN"]
+SPDX-FileCopyrightText = "2026 The gabbro authors"
+SPDX-License-Identifier = "Apache-2.0"
