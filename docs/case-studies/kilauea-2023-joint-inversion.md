@@ -1,6 +1,6 @@
 # Case study: the joint shear-velocity inversion of the 2023 Kilauea summit array
 
-Updated 2026-10-08 13:16 MDT
+Updated 2026-12-14 21:53 MST
 
 Written 2026-10-08 by Aaron Girard (Colorado School of Mines), from the
 work of 2026-10-06 to 2026-10-08 on the 2023 Kilauea nodal deployment.
@@ -286,6 +286,10 @@ data are weak.
 
 ## 8. Where the Kilauea code and records are
 
+The nodal deployment's records are deposited as FDSN networks 6F
+(Denlinger et al., 2023) and 8M (Bennington et al., 2023, which DataCite
+lists as available from 2028-01-21).
+
 In `aaronjgirard/Kilauea_ambient` (mirrored on Wendian under
 `/projects/cwp/Kilauea`):
 
@@ -303,9 +307,18 @@ In `aaronjgirard/Kilauea_ambient` (mirrored on Wendian under
 
 ## References
 
+- Bennington, N., Denlinger, R., Lin, G., Roecker, S. and O'Connell, D.
+  (2023). Kil_Act_HVOnodes [data set]. International Federation of
+  Digital Seismograph Networks, network 8M, doi:10.7914/fnv9-9r38
+  (available from 2028-01-21).
 - Bodin, T., Sambridge, M., Tkalčić, H., Arroucau, P., Gallagher, K. and
   Rawlinson, N. (2012). Transdimensional inversion of receiver functions
   and surface wave dispersion. J. Geophys. Res. 117, B02301.
+- Denlinger, R., Lin, G., Haney, M., Roecker, S., Bennington, N.,
+  Flinders, A., O'Connell, D. and Vinarski, E. (2023). Active and passive
+  seismic interferometry of Kilauea volcano [data set]. International
+  Federation of Digital Seismograph Networks, network 6F,
+  doi:10.7914/gqdb-hs97.
 - Dunkin, J. W. (1965). Computation of modal solutions in layered, elastic
   media at high frequencies. Bull. Seismol. Soc. Am. 55, 335-358.
 - Gardner, G. H. F., Gardner, L. W. and Gregory, A. R. (1974). Formation
